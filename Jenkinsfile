@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'node20'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -10,13 +14,13 @@ pipeline {
 
         stage('Install') {
             steps {
-                sh 'docker run --rm -v "$PWD":/app -w /app node:20-alpine npm install'
+                sh 'npm install'
             }
         }
 
         stage('Build') {
             steps {
-                sh 'docker run --rm -v "$PWD":/app -w /app node:20-alpine npm run build'
+                sh 'npm run build'
             }
         }
     }
