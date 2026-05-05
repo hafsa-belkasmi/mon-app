@@ -2,21 +2,21 @@ pipeline {
     agent any
 
     stages {
-        stage('Clone') {
+        stage('Checkout') {
             steps {
-                echo 'Cloning repo...'
+                echo 'Code récupéré depuis GitHub'
             }
         }
 
         stage('Install') {
             steps {
-                sh 'npm install'
+                sh 'docker run --rm -v "$PWD":/app -w /app node:20-alpine npm install'
             }
         }
 
         stage('Build') {
             steps {
-                sh 'npm run build'
+                sh 'docker run --rm -v "$PWD":/app -w /app node:20-alpine npm run build'
             }
         }
     }
